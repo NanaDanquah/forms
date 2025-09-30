@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+</head>
+<body>
+    <h2>Login to Access Special Menu</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}  <!-- This renders the username/password fields -->
+        <button type="submit">Login</button>
+    </form>
+    {% if messages %}
+        <ul>
+            {% for message in messages %}
+                <li>{{ message }}</li>  <!-- Shows errors like wrong password -->
+            {% endfor %}
+        </ul>
+    {% endif %}
+</body>
+</html>
